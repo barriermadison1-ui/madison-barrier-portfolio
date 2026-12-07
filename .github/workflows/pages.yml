@@ -29,6 +29,10 @@ jobs:
           node-version: '22'
       - name: Prepare website
         run: node build-pages.mjs
+      - name: Check links and assets
+        run: node scripts/check-links.mjs
+        env:
+          SITE_BASE_PATH: /${{ github.event.repository.name }}
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website

@@ -49,7 +49,7 @@ document.querySelectorAll('[data-copy-email]').forEach(button=>{
       animation.oncancel=()=>running.delete(element);
     }
   },{threshold:.08,rootMargin:'0px 0px -24px 0px'});
-  document.querySelectorAll('.hero-heading,.wide-portrait,.home-education,.section-head,.project-card,.page-intro,.case>aside,.current-work,.media-figure,.slide-preview,.work-gallery>figure,.photo-grid>figure,.home-theatre>div,.home-theatre>figure').forEach(element=>observer.observe(element));
+  document.querySelectorAll('.hero-intro,.portrait-composition,.portfolio-paths>a,.work-entry,.home-contact,.hero-heading,.wide-portrait,.home-education,.section-head,.project-card,.page-intro,.case>aside,.current-work,.media-figure,.slide-preview,.work-gallery>figure,.photo-grid>figure,.home-theatre>div,.home-theatre>figure').forEach(element=>observer.observe(element));
   document.addEventListener('focusin',event=>{
     for(const [element,animation] of running){if(element.contains(event.target))animation.finish();}
   });

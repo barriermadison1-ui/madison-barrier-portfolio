@@ -1,42 +1,19 @@
 # Madison Barrier — Portfolio
 
-A personal portfolio showcasing psychology research, computer science projects, community arts, theatre, and photography.
+Live portfolio: https://madison-barrier-portfolio.workspace-769286.chatgpt.site/
 
-## Live website
+GitHub Pages mirror: https://barriermadison1-ui.github.io/madison-barrier-portfolio/
 
-https://barriermadison1-ui.github.io/madison-barrier-portfolio/
+This repository mirrors the current portfolio design and content. Pushes to `main` publish the GitHub Pages mirror automatically. The original ChatGPT Site keeps its existing address and is published through Sites.
 
-Changes committed to `main` are automatically built and published by `.github/workflows/pages.yml`. The workflow runs `build-pages.mjs`, which regenerates the pages and adjusts links for the GitHub project address.
+## Edit and preview
 
-## Preview locally
+Edit `home.html`, `build.mjs`, and `pages.mjs`; final visual and responsive rules live in `dist/painterly.css`. Generate root-hosted pages with `node pages.mjs`, then preview `dist/` with a static server. `node scripts/check-links.mjs` verifies internal links, section anchors, CSS resources, and duplicate IDs.
 
-The website is in `dist/`. Regenerate it with `node pages.mjs` before previewing at the domain root. From this repository, run:
+For GitHub Pages run `GITHUB_REPOSITORY=barriermadison1-ui/madison-barrier-portfolio node build-pages.mjs`. This generates the HTML with the project base path. CSS assets use relative paths so fonts and imagery work at both addresses. Validate that output with `SITE_BASE_PATH=/madison-barrier-portfolio node scripts/check-links.mjs`.
 
-```sh
-python3 -m http.server 8080 --directory dist
-```
-
-Then open http://localhost:8080.
-
-## Update the portfolio
-
-- `home.html`: home-page introduction, résumé button, and theatre overview.
-- `pages.mjs`: Research, Projects, Extracurriculars, and slideshow content.
-- `build.mjs`: shared navigation, footer, metadata, and selected-work cards.
-- `dist/theme.css`: base styles.
-- `dist/editorial.css`: current colors, typography, responsive layouts, and interaction styles.
-- `dist/show-carousel.js`: manual slideshow navigation.
-- `dist/media.js`: media playback, contact controls, and reduced-motion behavior.
-- `dist/assets/`: optimized photographs, graphics, presentations, fonts, and video.
-
-After editing the templates or styles, regenerate all pages with Node.js:
-
-```sh
-node pages.mjs
-```
-
-Publish the contents of `dist/` on a static website host. The site uses root-relative links and should be served from a domain root.
+Navigation, native disclosures, manual galleries, and media controls work with keyboard input. Galleries also support arrow keys, Home/End, and touch swipes. Motion respects reduced-motion preferences. The layout uses equal responsive gutters, a compact card layout for tablets and laptops, and a non-sticky primary header on short landscape screens.
 
 ## Content and images
 
-Portfolio text and assets belong to Madison Barrier or come from materials she supplied for this portfolio. Preserve any included font licenses and photographer credits. Linked Google Drive documents retain their existing access permissions. This repository does not grant permission to reuse portfolio photographs or documents.
+Portfolio text and assets belong to Madison Barrier or come from materials supplied for this portfolio. Preserve font licenses and photographer credits. Linked Google Drive documents retain their existing permissions. This repository does not grant permission to reuse portfolio photographs or documents.
